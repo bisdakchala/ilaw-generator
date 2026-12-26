@@ -1,6 +1,6 @@
 ﻿const USE_LIVE_API = true;
 const API_ENDPOINT = "https://ilaw-worker.ilaw.workers.dev/generate";
-const REQUEST_TIMEOUT_MS = 25000;
+const REQUEST_TIMEOUT_MS = 75000;
 const DAILY_LIMIT = 2;
 
 const QUOTA_KEY = "ilaw_daily_quota_v1";
