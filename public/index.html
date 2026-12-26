@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILAW Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="brand" aria-label="ILAW Generator">
+      <span class="c-blue">I</span><span class="c-red">L</span><span class="c-yellow">A</span><span class="c-green">W</span>
+    </div>
+
+    <form id="genForm" class="search-form" autocomplete="off">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="topicInput" placeholder="Enter competency or topic..." maxlength="300" required />
+      </div>
+
+      <div class="options-row">
+        <fieldset class="radio-group">
+          <legend class="sr-only">Document Type</legend>
+          <label class="radio-pill"><input type="radio" name="docType" value="dlp" checked /><span>DLP</span></label>
+          <label class="radio-pill"><input type="radio" name="docType" value="activity" /><span>Activity Sheet</span></label>
+        </fieldset>
+        <span class="divider" aria-hidden="true"></span>
+        <fieldset class="radio-group">
+          <legend class="sr-only">Generation Mode</legend>
+          <label class="radio-pill"><input type="radio" name="mode" value="speed" checked /><span>Speed</span></label>
+          <label class="radio-pill"><input type="radio" name="mode" value="generic" /><span>Generic</span></label>
+        </fieldset>
+      </div>
+
+      <div class="drawer-wrap">
+        <button type="button" id="toggleHeaderBtn" class="link-btn" aria-expanded="false">+ Optional Header (School / Grade / Quarter)</button>
+        <div id="headerDrawer" class="header-drawer hidden">
+          <input type="text" id="hdrSchool" placeholder="School Name" />
+          <input type="text" id="hdrTeacher" placeholder="Teacher Name" />
+          <input type="text" id="hdrGrade" placeholder="Grade & Section" />
+          <input type="text" id="hdrQuarter" placeholder="Quarter / Week" />
+        </div>
+      </div>
+
+      <button type="submit" id="generateBtn" class="btn-primary">Generate (2 left)</button>
+    </form>
+
+    <div class="samples" aria-label="Sample competencies">
+      <button type="button" class="chip" data-topic="Assemble computer hardware components safely">CSS: Computer Assembly</button>
+      <button type="button" class="chip" data-topic="Evaluate sources of information for reliability and bias">MIL: Evaluating Sources</button>
+      <button type="button" class="chip" data-topic="Create simple frame-by-frame motion using keyframes">2D Animation: Keyframes</button>
+      <button type="button" class="chip" data-topic="Explain the process of photosynthesis in plants">Science: Photosynthesis</button>
+    </div>
+
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <div class="result-toolbar">
+        <span id="resultMeta" class="result-meta"></span>
+        <div class="toolbar-btns">
+          <label class="toggle-key"><input type="checkbox" id="showKeyToggle" checked /><span>Teacher Copy</span></label>
+          <button type="button" id="copyBtn" class="btn-ghost">Copy</button>
+          <button type="button" id="docBtn" class="btn-ghost">.doc</button>
+          <button type="button" id="printBtn" class="btn-ghost">Print</button>
+        </div>
+      </div>
+      <article id="resultContent" class="result-content"></article>
+    </section>
+
+    <section id="historySection" class="history-section hidden">
+      <div class="history-head">
+        <span>Recent (saved locally)</span>
+        <button type="button" id="clearHistoryBtn" class="link-btn">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
